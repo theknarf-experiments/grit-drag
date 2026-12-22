@@ -54,7 +54,7 @@ describe.each(["typescript", "rust"] as Lang[])("%s stock rules", (lang) => {
       for (const t of c.tokens) if (t.kind !== "ws" && text.has(t.id)) expect(t.text).toBe(text.get(t.id));
     }
     const names = new Set([...tracksByToken(tokens, candidates).values()].flat().map((t) => t.candidate.rule.id));
-    expect(names).toEqual(new Set(["flip", "reorder", "params", "args", ...(lang === "typescript" ? ["hoist", "extract", "inline"] : [])]));
+    expect(names).toEqual(new Set(["flip", "reorder", "params", "args", ...(lang === "typescript" ? ["move", "hoist", "extract", "inline"] : [])]));
   });
 
   it("flip then unflip is a round trip", async () => {
@@ -75,6 +75,12 @@ describe("awkward matches", () => {
   it("swaps nested calls separately", async () => {
     const { codes } = await results("rust", "fn m() { f(g(1, 2), 3); }\n", [get("rust", "args")]);
     expect(codes.sort()).toEqual(["fn m() { f(3, g(1, 2)); }\n", "fn m() { f(g(2, 1), 3); }\n"]);
+  });
+  it.each([
+    ["typescript", "{\n  const a = 1;\n}\nconst b = 2;\n"],
+    ["rust", "fn m() {\n    {\n        let a = 1;\n    }\n    let b = 2;\n}\n"],
+  ] as [Lang, string][])("won't reorder across the end of a block in %s", async (lang, code) => {
+    expect((await results(lang, code, [get(lang, "reorder")])).codes).toEqual([]);
   });
   it("won't reorder a declaration past one it depends on", async () => {
     const { codes } = await results("rust", "fn m() { let x = 1; let y = x; }\n", [get("rust", "reorder")]);

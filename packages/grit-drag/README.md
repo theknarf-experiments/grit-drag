@@ -37,6 +37,7 @@ becomes draggable:
 ```
 
 - Dragging can carry on from one result to the next, so a rule that swaps two neighbours can move a line any distance.
+- To move something without making it draggable, start its metavariable with an underscore: `$_other`.
 - `$a => $b, $b => $a` doesn't swap in Grit: each side sees the other's rewrite. Copy with `text()` first, or rewrite
   the parent.
 - In Rust, `` `if $c { $a } else { $b }` `` matches nothing. Use `if_expression(condition=$c, ...)`.
@@ -81,7 +82,7 @@ tracks;              // for each token, where dragging it can lead
 ## Limits
 
 - Grit matches syntax, not scopes or types. The default rules check what they can, but aren't a compiler.
-- Hoist, extract and inline are TypeScript only.
+- Move, hoist, extract and inline are TypeScript only.
 - Inline only offers values used exactly once, and checks for the usual ways moving one could change what it is.
 - Rename works within one piece of code. It can't follow properties, methods or Rust paths like `self::name`, so it
   refuses those, and inside Rust macros it goes by the surrounding tokens.

@@ -15,6 +15,8 @@ const rule = (id: string, name: string, color: string, pattern: string): Rule =>
 
 // Note: `$a => $b, $b => $a` does not swap in Grit, since each side sees the other's rewrite.
 // Copying with text() first, or rewriting the parent node, does.
+//
+// And `before` looks past the end of a block to what follows it, so check that both are in the same one.
 export const defaultRules: Record<Lang, Rule[]> = {
   typescript: [
     rule("flip", "Flip branches", RED,
@@ -30,10 +32,56 @@ export const defaultRules: Record<Lang, Rule[]> = {
 `\`const $x = $v;\` as $a where {
   $a <: before $b,
   $b <: \`const $y = $w;\`,
+  $a <: within or { statement_block(), program() } as $block,
+  $block <: contains $b,
   $w <: not contains $x,
   $ta = text($a),
   $tb = text($b),
   $a => $tb,
+  $b => $ta
+}`),
+    // Reorder, but past any other kind of statement. $_tb isn't draggable: only the declaration is.
+    // A value that isn't constant only goes past things that don't run.
+    rule("move", "Move", BLUE,
+`or {
+  \`const $x = $v;\` as $a where {
+    $a <: before $b,
+    // Something called in between may need it already.
+    $b <: not contains or { call_expression(), new_expression() } where {
+      $program <: contains or { function_declaration(), function(), arrow_function(), class_body() } as $fn where {
+        $fn <: contains $x,
+        $fn <: not contains $a
+      }
+    }
+  },
+  $b where { $b <: before \`const $x = $v;\` as $a }
+} where {
+  $b <: not \`const $y = $_;\`,
+  $a <: within or { statement_block(statements=$body), program(statements=$body) },
+  $body <: some $b,
+  $b <: or {
+    function_declaration(), generator_function_declaration(), interface_declaration(), type_alias_declaration(),
+    lexical_declaration(),
+    or {
+      expression_statement(), if_statement(), for_statement(), for_in_statement(), while_statement(),
+      do_statement(), switch_statement(), try_statement(), class_declaration(), export_statement()
+    } where {
+      $v <: not contains or {
+        call_expression(), new_expression(), await_expression(), yield_expression(), member_expression(),
+        subscript_expression(), assignment_expression(), augmented_assignment_expression(), update_expression()
+      }
+    }
+  },
+  $b <: not contains or { identifier(), shorthand_property_identifier() } as $i where { $i <: $x },
+  $v <: not contains identifier() as $i where {
+    $b <: contains or {
+      variable_declarator(name=$d), class_declaration(name=$d), assignment_expression(left=$d),
+      augmented_assignment_expression(left=$d), update_expression(argument=$d)
+    } where { $d <: contains $i }
+  },
+  $ta = text($a),
+  $_tb = text($b),
+  $a => $_tb,
   $b => $ta
 }`),
     rule("params", "Swap params", GREEN,
@@ -175,6 +223,8 @@ $s\`
 `\`let $x = $v;\` as $a where {
   $a <: before $b,
   $b <: \`let $y = $w;\`,
+  $a <: within block() as $block,
+  $block <: contains $b,
   $w <: not contains $x,
   $ta = text($a),
   $tb = text($b),

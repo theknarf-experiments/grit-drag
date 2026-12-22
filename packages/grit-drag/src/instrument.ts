@@ -3,9 +3,11 @@
  * we wrap every metavariable on the right of a `=>` in marker comments, run the rule, and read
  * the markers back out of the result.
  *
+ * Names that start with an underscore are left out, for code that should make way but not be draggable.
+ *
  * Line breaks inside a replacement are marked too, because Grit starts the new line at column 0.
  */
-const mark = (name: string) => `/*@<${name}*/$${name}/*@>${name}*/`;
+const mark = (name: string) => (name.startsWith("_") ? `$${name}` : `/*@<${name}*/$${name}/*@>${name}*/`);
 
 // Snippets, strings and comments, so an arrow function's `=>` inside a snippet isn't taken for a rewrite.
 const PIECE = /`(?:\\[\s\S]|[^`\\])*`|"(?:\\[\s\S]|[^"\\])*"|\/\/[^\n]*|=>|\$[A-Za-z_]\w*|\s+|[\s\S]/g;
