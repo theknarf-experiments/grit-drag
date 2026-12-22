@@ -1,0 +1,3 @@
+procs:
+  example:
+    shell: pnpm --filter example dev

@@ -1,0 +1,5 @@
+/* Used for text in the editor (color) and in the drag overlay (fill). */
+.keyword { color: #7048c6; fill: #7048c6; font-weight: 600; }
+.number, .string { color: #0b7285; fill: #0b7285; }
+.comment, .punct { color: var(--gd-muted, #667085); fill: var(--gd-muted, #667085); }
+.ident { color: var(--gd-ink, #1d2433); fill: var(--gd-ink, #1d2433); }

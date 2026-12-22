@@ -1,0 +1,19 @@
+[tools]
+node = "26.15.1"
+pnpm = "10.33.0"
+
+[tasks.install]
+description = "Install dependencies"
+run = "pnpm install"
+
+[tasks.dev]
+description = "Start the dev server"
+run = "pnpm dev"
+
+[tasks.test]
+description = "Run the tests"
+run = "pnpm test"
+
+[tasks.build]
+description = "Typecheck and build both packages"
+run = "pnpm typecheck && pnpm build"

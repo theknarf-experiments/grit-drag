@@ -1,0 +1,22 @@
+.editor { position: relative; height: 100%; box-sizing: border-box; background: #fff; }
+
+.grab { cursor: grab; text-decoration: underline dotted #98a2b3; text-underline-offset: 5px; }
+.grab:hover { background: #e8edf7; }
+
+/* The overlay is always there, ready to be dragged, but only takes over from the text while code moves. */
+.overlay { position: absolute; top: 0; visibility: hidden; pointer-events: none; user-select: none; }
+.overlay svg { display: block; overflow: visible; }
+.moving .overlay { visibility: visible; }
+.moving :global(.cm-content), .moving :global(.cm-layer) { opacity: 0; }
+
+/* On <body>, so the cursor holds wherever the pointer goes. */
+.dragging, .dragging * { cursor: grabbing !important; }
+
+.reference { background: #fdecc8; border-radius: 2px; }
+.editor .rename { padding: 6px; border: 1px solid #dce0e8; border-radius: 6px; background: #fff; box-shadow: 0 4px 14px rgb(29 36 51 / 0.14); }
+.renameInput { display: block; box-sizing: content-box; max-width: 40ch; padding: 3px 6px; border: 1px solid #98a2b3; border-radius: 4px; color: inherit; font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.renameInput:focus { border-color: #1c6dd0; outline: 1px solid #1c6dd0; }
+.renameInput[aria-invalid="true"] { border-color: #b42318; outline-color: #b42318; }
+.note { max-width: 320px; padding: 4px 2px 0; color: #667085; font: 12px/1.4 system-ui, sans-serif; }
+.note:first-child { padding: 2px 4px; }
+.problem { color: #b42318; }

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+*.local
+mise.local.toml
+.claude/settings.local.json
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
