@@ -88,3 +88,7 @@ tracks;              // for each token, where dragging it can lead
   refuses those, and inside Rust macros it goes by the surrounding tokens.
 - `ascii.ts` works around Grit's WASM build garbling code that follows non-ASCII characters.
 - The parsers and Grit itself come to about 11 MB, or 2.5 MB gzipped.
+
+## License
+
+[MIT](LICENSE). The bundled GritQL WebAssembly build and parsers are third-party; see [`src/vendor`](src/vendor).

@@ -2,6 +2,7 @@
   "name": "grit-drag",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A code editor where GritQL rewrites are drag gestures",
   "type": "module",
   "sideEffects": [

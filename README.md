@@ -14,3 +14,8 @@ pnpm test
 ```
 
 The example uses the library's source directly, so there's no need to build it while developing.
+
+## License
+
+[MIT](LICENSE). The bundled GritQL WebAssembly build and parsers are third-party, under
+[their own license](packages/grit-drag/src/vendor/LICENSE).
