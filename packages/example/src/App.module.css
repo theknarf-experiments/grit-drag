@@ -15,7 +15,7 @@ body { margin: 0; }
 .app :global(.cm-content):focus-visible { outline: none; }
 
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #fff; }
-.header { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
 .title { font-size: 15px; margin: 0 12px 0 0; }
 .langs { display: flex; gap: 4px; }
 
@@ -26,6 +26,7 @@ body { margin: 0; }
 .button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 .rename { margin-left: auto; }
+.repo { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .key { margin-left: 4px; color: var(--muted); font: inherit; font-size: 12px; }
 
 .panel { width: 420px; overflow: auto; padding: 12px 20px 32px; border-left: 1px solid var(--line); }

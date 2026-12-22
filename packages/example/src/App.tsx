@@ -3,6 +3,7 @@ import { GritDragEditor, type GritDragEditorHandle } from "grit-drag/react";
 import { defaultRules } from "grit-drag/rules";
 import { useRef, useState } from "react";
 import css from "./App.module.css";
+import { RepoLink } from "./RepoLink";
 import { SAMPLES } from "./samples";
 
 const grit = createGrit();
@@ -53,6 +54,7 @@ function Workspace({ lang, setLang, rulesOpen, toggleRules }: {
             ))}
           </div>
           <button className={`${css.button} ${css.rename}`} onClick={() => editor.current?.rename()}>Rename <kbd className={css.key}>F2</kbd></button>
+          <RepoLink />
         </header>
         <div className={css.editor}>
           <GritDragEditor ref={editor} grit={grit} language={lang} rules={rules} defaultValue={SAMPLES[lang]}
